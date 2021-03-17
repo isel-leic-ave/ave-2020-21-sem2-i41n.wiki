@@ -2,6 +2,7 @@
 * _15-03-2021_ - [Lesson 00 - Introduction and planning](#aula-00)
 * _15-03-2021_ - [Lesson 01 - Modern VMs, e.g. JVM, CLR](#aula-01)
 * _15-03-2021_ - [Lesson 02 - Components and Metadata](#aula-02)
+* _17-03-2021_ - [Lesson 03 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-03)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/),
@@ -63,3 +64,32 @@ Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/),
 ***
 * SLIDES: [isel-AVE-2021-week1-components-and-metadata.pdf](slides/isel-AVE-2021-week1-components-and-metadata.pdf)
 
+## <a name="aula-03">Lesson 03 -  Programming with Metadata (Cap 4.2 Essential .Net)</a>
+
+* Solving [TPC01](https://github.com/isel-leic-ave/ave-2020-21-sem2-i41d/wiki/Tpc#tpc-01)
+* Comparing Java components with Dotnet componentes: `.class` versus `.dll`
+  * `.class` with a single type
+  * `.dll` with zero or more types
+* Using Java disassemble tool: `javap -c ...`
+* Using Dotnet disassemble tool: `ildasm`
+* Highlight **metadata** and intermediate representation (bytecode or IL)
+* Implicit definitions:
+  * default constructor: `<init>` (Java) and `.ctor` (dotnet)
+  * call base constructir: `invokespecial Object."<init>"` and `call Object::.ctor`
+* **dependences**
+  * Java classpath
+  * dotnet `.csproj` and reference to library
+***
+* Dotnet Type System -- CTS (Common Type System) ECMA 335
+* **Reflection** -- `System.Reflection` in dotnet and `java.lang.reflect` in Java.
+* **Reflection**  _object oriented_ API for _metadata_
+* Dotnet Reflection API (`System.Reflection` Namespace): `Type`, `FieldInfo`, `MethodInfo`, `ConstructorInfo`,  `PropertyInfo`, `EventInfo` and abstract class `MemberInfo`, which is the base type for aforementioned types.
+* Java Reflection API (`java.lang.reflect`): `Class`, `Member`, `Method` e `Field`.
+***
+* `Type` is representing a type in Dotnet, whereas `Class` is representing a type in Java.
+* `Assembly` is representing a component in Dotnet (`.dll`)
+* `Assembly::LoadFrom(String path)` -- Static method returns an `Assembly` instance for the component in given `path`
+* `Assembly::GetTypes()` -- returns an array of `Type` instances for all types in that `Assembly` instance (i.e. component).
+***
+* SLIDES: [isel-AVE-2021-week1-components-and-metadata.pdf](slides/isel-AVE-2021-week1-components-and-metadata.pdf)
+* SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
