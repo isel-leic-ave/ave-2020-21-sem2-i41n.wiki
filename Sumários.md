@@ -3,9 +3,11 @@
 * _15-03-2021_ - [Lesson 01 - Modern VMs, e.g. JVM, CLR](#aula-01)
 * _15-03-2021_ - [Lesson 02 - Components and Metadata](#aula-02)
 * _17-03-2021_ - [Lesson 03 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-03)
+* _22-03-2021_ - [Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net)](#aula-04)
+* _22-03-2021_ - [Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-05)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
-Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/),
+Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
 
 ---
 
@@ -43,7 +45,7 @@ Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/),
   * Promote Reuse.
 * Developer roles:
   * Provider - provides a component with a well-known API (e.g. `Point`)
-  * Client - uses the component from a provider to build an Application, or another component.
+  * Client - uses the component from a provider to build an Application, or another component (e.g. `App`).
 * **Unmanaged** `<versus>` **Managed**
 * Static `<versus>` Dynamic link
 ***
@@ -92,4 +94,56 @@ Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/),
 * `Assembly::GetTypes()` -- returns an array of `Type` instances for all types in that `Assembly` instance (i.e. component).
 ***
 * SLIDES: [isel-AVE-2021-week1-components-and-metadata.pdf](slides/isel-AVE-2021-week1-components-and-metadata.pdf)
+* SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
+
+## <a name="aula-04">Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net)</a>
+
+* Homework:
+  * `Load(name)` versus `LoadFrom(path)`
+  * _fully qualified assembly name_ e.g. `"SampleAssembly, Version=1.0.2004.0, Culture=neutral, PublicKeyToken=8744b20f8da049e3"`
+  * `GetTypes()`, `GetMethods()`, `MemberInfo.Name`
+* Dotnet solution and _dependencies_:
+```
+dotnet new sln
+dotnet new classlib -o Logger
+dotnet sln add Logger\Logger.csproj
+dotnet new console -o App
+dotnet sln add App\App.csproj
+cd App
+dotnet add reference ..\Logger\Logger.csproj
+```
+* Distinguishing the role of `App` `--->` `Logger`.
+* Version 1: `LogFields` and `LogMethods`:
+  * `FieldInfo::GetValue(object target)`;
+  * `MethodInfo::Invoke(object, object[])`
+  * `MethodInfo::GetParameters()` and `ParameterInfo`
+* Version 2: `LogMembers`
+***
+* SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
+
+## <a name="aula-05">Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)</a>
+
+* Java runtime type information – `Class`;
+* Dotnet runtime type information – `Type`;
+* `GetType()` returns the same object (same identity) for objects of the same class.
+* VM maintains a single info `Type` instance for each loaded type.
+* `getClass()` `<=>` `GetType()`
+* `p is Point` `<=>` `p instanceof Point`
+* C# operator `as` returns `null` on unsuccess;
+* Cast throws exception on unsuccess;
+***
+* Unit tests franeworks, E.g. JUnit, TestNG, NUnit, XUnit, and others
+* `dotnet new xunit`
+* How Unit tests franeworks distinguish test methods from others?
+  * By name prefix;
+  * By annotation, e.g. `@Test`, `[Test]`, `Fact`
+* AAA idiom: Arrange, Act and Assert
+* How to test a void method like `Info()`?
+* Replace dependency `Log` `---->` `Console` with a new `IPrinter`. 
+* `Log` uses by default an instance of `ConsolePrinter`, whereas unit tests use a `BufferPrinter` to collect the output.
+* Augment `Logger` API to include a `ToLog` annotation that let clients select which members should be logged.
+
+<img src="logger.log.svg" width="600px">
+
+***
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
