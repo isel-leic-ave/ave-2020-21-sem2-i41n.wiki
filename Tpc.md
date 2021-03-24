@@ -50,3 +50,8 @@ NtlmAuthenticator
 ## <a name="tpc-03">TPC 03</a> ##
 
 Modify the `Logger.Log` from lesson 5 to present only information of members annotated with `ToLog` _custom attribute_.
+
+## <a name="tpc-04">TPC 04</a> ##
+
+Modify the `Logger.Log` from lesson 6 to present the `label` annotated in `ToLog` _custom attribute_ (if exists).
+

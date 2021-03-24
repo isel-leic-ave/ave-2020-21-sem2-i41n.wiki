@@ -5,6 +5,7 @@
 * _17-03-2021_ - [Lesson 03 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-03)
 * _22-03-2021_ - [Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net)](#aula-04)
 * _22-03-2021_ - [Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-05)
+* _24-03-2021_ - [Lesson 06 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-06)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
@@ -147,3 +148,30 @@ dotnet add reference ..\Logger\Logger.csproj
 
 ***
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
+
+## <a name="aula-06">Lesson 06 -  _Custom Attributes_ (Cap 4.4 Essential .Net)</a>
+
+* .net `typeof(...)` `<=>` Java `.class`
+* `GetType()` vs `typeof` -- run time `<versus>` compile time
+* **Custom attributes** usage:
+  * let developers annotate code, e.g. `[ToLog] string name; ...`
+  * stored in metadata
+* Defining new custom attribute: a class that extends `Attribute`
+* Inspecting  _custom attributes_ at runtime through the Reflection API:
+  * `Attribute::IsDefined(MemberInfo, Type) --> boolean`
+  * `Attribute::GetCustomAttribute(MemberInfo, Type) --> object`
+  * `MemberInfo::GetCustomAttributes(MemberInfo, Type) ---> object[]`
+* **Custom attributes** with parameters. E.g:
+  * `class ToLogAttribute : Attribute { public ToLogAttribute(String label) { ...`
+  * Usage: `[ToLog("Blue and White")] string name; ...`
+* `AttributeUsageAttribute` => constraints on `target` and `AllowMultiple`, E.g:
+```csharp
+[AttributeUsage(AttributeTargets.Field | AttributeTargets.Method, AllowMultiple=true)]
+public class ToLogAttribute : Attribute {
+    public ToLogAttribute(String label)
+    {
+      ...
+```
+
+* SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
+
