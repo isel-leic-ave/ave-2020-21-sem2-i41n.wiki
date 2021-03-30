@@ -55,3 +55,6 @@ Modify the `Logger.Log` from lesson 5 to present only information of members ann
 
 Modify the `Logger.Log` from lesson 6 to present the `label` annotated in `ToLog` _custom attribute_ (if exists).
 
+## <a name="tpc-05">TPC 05</a> ##
+
+Implement a simple naïf `Program.cs` that read all documents from a Collection in a Firestore database following the steps described in [isel-AVE-2021-FireStore-get-started.md](https://github.com/isel-leic-ave/FireMapper/blob/master/isel-AVE-2021-FireStore-get-started.md).
