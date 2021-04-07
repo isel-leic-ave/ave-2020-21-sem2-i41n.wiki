@@ -3,9 +3,10 @@
 * _15-03-2021_ - [Lesson 01 - Modern VMs, e.g. JVM, CLR](#aula-01)
 * _15-03-2021_ - [Lesson 02 - Components and Metadata](#aula-02)
 * _17-03-2021_ - [Lesson 03 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-03)
-* _22-03-2021_ - [Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net)](#aula-04)
-* _22-03-2021_ - [Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-05)
-* _24-03-2021_ - [Lesson 06 -  _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-06)
+* _22-03-2021_ - [Lesson 04 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-04)
+* _22-03-2021_ - [Lesson 05 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-05)
+* _24-03-2021_ - [Lesson 06 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-06)
+* _07-04-2021_ - [Lesson 07 - Types at Runtime (Cap 4.1 Essential .Net)](#aula-07)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
@@ -172,6 +173,25 @@ public class ToLogAttribute : Attribute {
     {
       ...
 ```
-
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
 
+## <a name="aula-07">Lesson 07 - Types at Runtime (Cap 4.1 Essential .Net)</a>
+
+* `Logger` supporting _Arrays_
+* _Arrays_ are compatible with `IEnumerable`
+* Compatibility check alternatives:
+  1. `typeof(IEnumerable).IsAssignableFrom(o.GetType())`
+  2. `o is IEnumerable ? Inspect((IEnumerable) o) : ...`
+  3. `IEnumerable seq = o as IEnumerable; ... seq != null ? Inspect(seq) : ...`
+* Details about IL operators `isinst` and `castclass`
+* Reflection API `IsSubclassOf` and `IsAssignableFrom`
+* Overhead of `ShouldLog` with 4 verifications and an `isinst` conversion:
+```csharp
+if(!Attribute.IsDefined(m,typeof(ToLogAttribute))) return false;
+if(m.MemberType == MemberTypes.Field) return true;
+return m.MemberType == MemberTypes.Method  && (m as MethodInfo).GetParameters().Length == 0;
+```
+* Refactor `Logger` to minimize the use of Reflection checks:
+  * Keep `Dictionary<Type, List<MemberInfo>>();`
+***
+* SLIDES: [isel-AVE-2021-week3-types-at-runtime](slides/isel-AVE-2021-week3-types-at-runtime.pdf)
