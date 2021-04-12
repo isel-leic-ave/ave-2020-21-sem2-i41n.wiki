@@ -6,6 +6,7 @@
 * _22-03-2021_ - [Lesson 04 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-04)
 * _22-03-2021_ - [Lesson 05 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-05)
 * _24-03-2021_ - [Lesson 06 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-06)
+* _31-03-2021_ - [Briefing on 1st Workout - _FireMapper_](slides/FireMapper.pdf)
 * _07-04-2021_ - [Lesson 07 - Types at Runtime (Cap 4.1 Essential .Net)](#aula-07)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
