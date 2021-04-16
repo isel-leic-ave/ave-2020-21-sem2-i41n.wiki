@@ -8,6 +8,9 @@
 * _24-03-2021_ - [Lesson 06 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-06)
 * _31-03-2021_ - [Briefing on 1st Workout - _FireMapper_](slides/FireMapper.pdf)
 * _07-04-2021_ - [Lesson 07 - Types at Runtime (Cap 4.1 Essential .Net)](#aula-07)
+* _12-04-2024_ - Lab 1 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _12-04-2024_ - Lab 2 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _14-04-2024_ - Lab 3 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
