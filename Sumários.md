@@ -11,6 +11,10 @@
 * _12-04-2024_ - Lab 1 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _12-04-2024_ - Lab 2 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _14-04-2024_ - Lab 3 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _19-04-2024_ - Lab 4 Validation on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _19-04-2024_ - Lab 5 Validation on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _21-04-2024_ - Lesson 13 - Reflection and Type System [Exercises](Exercicios)
+
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
