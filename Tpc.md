@@ -58,3 +58,15 @@ Modify the `Logger.Log` from lesson 6 to present the `label` annotated in `ToLog
 ## <a name="tpc-05">TPC 05</a> ##
 
 Implement a simple naïf `Program.cs` that read all documents from a Collection in a Firestore database following the steps described in [isel-AVE-2021-FireStore-get-started.md](https://github.com/isel-leic-ave/FireMapper/blob/master/isel-AVE-2021-FireStore-get-started.md).
+
+## <a name="tpc-06">TPC 06 - task 0 of 2nd Workout _FireMapper_</a> ##
+
+Refactor project to include a new interface that specifies the way of dealing
+with properties, regardless their kind. 
+This interface must have distinct implementations depending on whether it deals with 
+complex properties (other domain types) or primitive (and string) properties.
+
+## <a name="tpc-07">TPC 07 - Translate IL to C#</a> ##
+
+Write in C# the equivalent program to the IL definition of methods `Foo` and `gcd`
+of files `App1.il` and `App2.il` of folder `aula15-il-exercises`.

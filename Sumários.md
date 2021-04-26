@@ -14,6 +14,8 @@
 * _19-04-2024_ - Lab 4 Validation on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _19-04-2024_ - Lab 5 Validation on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _21-04-2024_ - Lesson 13 - Reflection and Type System [Exercises](Exercicios)
+* _26-04-2024_ - [Lesson 14 - `Log` `--->` `IGetter`](#aula-14)
+* _26-04-2024_ - [Lesson 15 - Intermediate Language](#aula-15)
 
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
@@ -203,3 +205,25 @@ return m.MemberType == MemberTypes.Method  && (m as MethodInfo).GetParame
   * Keep `Dictionary<Type, List<MemberInfo>>();`
 ***
 * SLIDES: [isel-AVE-2021-week3-types-at-runtime](slides/isel-AVE-2021-week3-types-at-runtime.pdf)
+
+## <a name="aula-14">Lesson 14 - `Log` `--->` `IGetter`</a>
+
+* Refactor _Logger_ to avoid `if`/`else` validation on `LogMembers()` execution.
+* Drop ~~`Dictionary<Type, IEnumerable<MemberInfo>>()`~~
+* Use `Dictionary<Type, IEnumerable<IGetter>>()`
+* `interface IGetter { string GetName(); object GetValue(object target);}`
+* Distinct implementations: `GetterField`, `GetterMethod`, ...
+* **Must use the same approach on FireMapper Workout with an interface specifying the way of dealing with properties**
+***
+* SLIDES: [isel-AVE-2021-week3-types-at-runtime](slides/isel-AVE-2021-week3-types-at-runtime.pdf)
+
+## <a name="aula-15">Lesson 15 - Intermediate Language</a>
+
+* Stack based execution model.
+* Arguments and local variables tables.
+* Operators `st...` and `ld...`.
+* `call` operator.
+* Compile with optimizations: `dotnet build -c release`
+***
+* SLIDES: [isel-AVE-2021-week5-IL](slides/isel-AVE-2021-week5-IL.pdf)
+
