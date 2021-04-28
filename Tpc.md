@@ -70,3 +70,18 @@ complex properties (other domain types) or primitive (and string) properties.
 
 Write in C# the equivalent program to the IL definition of methods `Foo` and `gcd`
 of files `App1.il` and `App2.il` of folder `aula15-il-exercises`.
+
+## <a name="tpc-08">TPC 08 - Generate a `int MyMethod(MyDynamicType other)` on `MyDynamicType` </a> ##
+
+Generate a new method `int MyMethod(MyDynamicType other)` on `MyDynamicType` of lesson 16
+that multiplies the values of fields `m_number` between `this` and `other`.
+The following sample should produce the result 63 on output.
+
+```csharp
+object obj = Activator.CreateInstance(dynType, new object[]{7});
+object other = Activator.CreateInstance(dynType, new object[]{9});
+object res2 = dynType
+    .GetMethod("MyMethod", new Type[]{ dynType }) // Get the MethodInfo of MyMethod
+    .Invoke(obj, new object[]{other});            // Invoke that MethodInfo
+Console.WriteLine("new MyDynamicType(7).MyMethod(new MyDynamicType(9)) --> " + res2);
+```
