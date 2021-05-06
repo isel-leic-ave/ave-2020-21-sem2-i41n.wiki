@@ -2,12 +2,12 @@
 * _15-03-2021_ - [Lesson 00 - Introduction and planning](#aula-00)
 * _15-03-2021_ - [Lesson 01 - Modern VMs, e.g. JVM, CLR](#aula-01)
 * _15-03-2021_ - [Lesson 02 - Components and Metadata](#aula-02)
-* _17-03-2021_ - [Lesson 03 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-03)
-* _22-03-2021_ - [Lesson 04 - Programming with Metadata (Cap 4.2 Essential .Net)](#aula-04)
-* _22-03-2021_ - [Lesson 05 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-05)
-* _24-03-2021_ - [Lesson 06 - _Custom Attributes_ (Cap 4.4 Essential .Net)](#aula-06)
+* _17-03-2021_ - [Lesson 03 - Programming with Metadata (Chap 4.2 Essential .Net)](#aula-03)
+* _22-03-2021_ - [Lesson 04 - Programming with Metadata (Chap 4.2 Essential .Net)](#aula-04)
+* _22-03-2021_ - [Lesson 05 - _Custom Attributes_ (Chap 4.4 Essential .Net)](#aula-05)
+* _24-03-2021_ - [Lesson 06 - _Custom Attributes_ (Chap 4.4 Essential .Net)](#aula-06)
 * _31-03-2021_ - [Briefing on 1st Workout - _FireMapper_](slides/FireMapper.pdf)
-* _07-04-2021_ - [Lesson 07 - Types at Runtime (Cap 4.1 Essential .Net)](#aula-07)
+* _07-04-2021_ - [Lesson 07 - Types at Runtime (Chap 4.1 Essential .Net)](#aula-07)
 * _12-04-2024_ - Lab 1 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _12-04-2024_ - Lab 2 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _14-04-2024_ - Lab 3 on 1st Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
@@ -82,7 +82,7 @@ Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
 ***
 * SLIDES: [isel-AVE-2021-week1-components-and-metadata.pdf](slides/isel-AVE-2021-week1-components-and-metadata.pdf)
 
-## <a name="aula-03">Lesson 03 -  Programming with Metadata (Cap 4.2 Essential .Net)</a>
+## <a name="aula-03">Lesson 03 -  Programming with Metadata (Chap 4.2 Essential .Net)</a>
 
 * Solving [TPC01](https://github.com/isel-leic-ave/ave-2020-21-sem2-i41d/wiki/Tpc#tpc-01)
 * Comparing Java components with Dotnet componentes: `.class` versus `.dll`
@@ -112,7 +112,7 @@ Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
 * SLIDES: [isel-AVE-2021-week1-components-and-metadata.pdf](slides/isel-AVE-2021-week1-components-and-metadata.pdf)
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
 
-## <a name="aula-04">Lesson 04 -  Programming with Metadata (Cap 4.2 Essential .Net)</a>
+## <a name="aula-04">Lesson 04 -  Programming with Metadata (Chap 4.2 Essential .Net)</a>
 
 * Homework:
   * `Load(name)` versus `LoadFrom(path)`
@@ -137,7 +137,7 @@ dotnet add reference ..\Logger\Logger.csproj
 ***
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
 
-## <a name="aula-05">Lesson 05 -  _Custom Attributes_ (Cap 4.4 Essential .Net)</a>
+## <a name="aula-05">Lesson 05 -  _Custom Attributes_ (Chap 4.4 Essential .Net)</a>
 
 * Java runtime type information – `Class`;
 * Dotnet runtime type information – `Type`;
@@ -164,7 +164,7 @@ dotnet add reference ..\Logger\Logger.csproj
 ***
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
 
-## <a name="aula-06">Lesson 06 -  _Custom Attributes_ (Cap 4.4 Essential .Net)</a>
+## <a name="aula-06">Lesson 06 -  _Custom Attributes_ (Chap 4.4 Essential .Net)</a>
 
 * .net `typeof(...)` `<=>` Java `.class`
 * `GetType()` vs `typeof` -- run time `<versus>` compile time
@@ -189,7 +189,7 @@ public class ToLogAttribute : Attribute {
 ```
 * SLIDES: [isel-AVE-2021-week1-reflection.pdf](slides/isel-AVE-2021-week1-reflection.pdf)
 
-## <a name="aula-07">Lesson 07 - Types at Runtime (Cap 4.1 Essential .Net)</a>
+## <a name="aula-07">Lesson 07 - Types at Runtime (Chap 4.1 Essential .Net)</a>
 
 * `Logger` supporting _Arrays_
 * _Arrays_ are compatible with `IEnumerable`
@@ -267,3 +267,24 @@ return m.MemberType == MemberTypes.Method  && (m as MethodInfo).GetParame
   5. Save the resulting `dll` and check its correctness through `PEVerify.exe`
 ***
 * SLIDES: [isel-AVE-2021-week6-meta-programming](slides/isel-AVE-2021-week6-meta-programming.pdf)
+
+## <a name="aula-19">Aula 19 - Types at _runtime_ (Chap 5 Instances - Essential .Net)</a>
+
+* Categories of Types: **Value Types** and **Reference Types**;
+* Values versus Objects;
+* Object **layout**;
+* Object _header_: `sync#` and `htype` (_Type Handle_)
+* Runtime type information -- `COREINFO_CLASS_STRUCT`
+* Value types extend from `System.ValueType`;
+* User-defined value types cannot be further extended.
+***
+* **Reference Types** are instantiated in Csharp with `new` `=>` IL `newobj`
+* **Value Types** **are NOT instantiated**, but **initialized** instead:
+   * Invoking the parameterless constructor of a value type results in a `initobj`;
+   * `initobj` initialize all fields with default values (0 or `null`).
+* Conversion Ref Type `<=>` Value Type -- **boxing** and **unboxing**.
+* **primitive** types can be either **Value Types** or **Reference Types**, e.g. `int`, `string`, etc.
+* !!! .Net: `int` `<=>` `System.Int32` -- there is NO conversion
+* !!! In Java: `int` `!=` `java.lang.Integer` -- there is **boxing** or **unboxing**.
+***
+* SLIDES: [isel-AVE-2021-week7-instances](slides/isel-AVE-2021-week7-instances.pdf)
