@@ -19,8 +19,13 @@
 * _28-04-2024_ - [Lesson 16 -  Meta-programming and `System.Reflection.Emit`](#aula-16)
 * _03-05-2024_ - [Lesson 17 - Meta-programming Logger](#aula-17)
 * _03-05-2024_ - [Lesson 18 - Meta-programming Logger](#aula-18)
-* _05-05-2024_ - [Lesson 19 - Types at _runtime_ (Chap 5 Instances - Essential .Net)](#aula-19)
-
+* _05-05-2024_ - [Lesson 19 - Instances (Chap 5 Instances - Essential .Net)](#aula-19)
+* _10-04-2024_ - Lab 6 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _10-04-2024_ - Lab 7 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _12-04-2024_ - Lab 8 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _17-04-2024_ - Lab 9 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _17-04-2024_ - Lab 10 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _19-05-2024_ - Lesson 25 - Methods
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
