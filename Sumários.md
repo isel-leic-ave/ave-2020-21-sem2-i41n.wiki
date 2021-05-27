@@ -26,6 +26,9 @@
 * _17-04-2024_ - Lab 9 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _17-04-2024_ - Lab 10 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _19-05-2024_ - [Lesson 25 - Methods (Chap 6 Methods - Essential .Net)](#aula-25)
+* _26-05-2021_ - Lab 11 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _26-05-2021_ - Lab 12 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _19-05-2021_ - [Lesson 28 - Benchmark performance evaluation](#aula-28)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
@@ -317,3 +320,19 @@ return m.MemberType == MemberTypes.Method  && (m as MethodInfo).GetParame
 * Instance methods on Value Types are called with `call` because they are non-virtual and their target cannot be `null`.
 ***
 * SLIDES: [isel-AVE-2021-week7-instances](slides/isel-AVE-2021-week7-instances.pdf)
+
+## <a name="aula-28">Lesson 28 - Benchmark performance evaluation</a>
+
+* Performance Evaluation and Benchmarking
+* Benchmarking checks Performance **!=** Unit tests checks correction
+* E.g. Compare `Log` (Reflection) with `LogDynamic`
+* Performance evaluation requirements:
+  * Focus on CPU bound operations
+  * Eliminate overheads, such as, initializing instances, setup, bootstrap, etc.
+  * Avoid IO operations, such as standard output, networking, etc...
+  * Reduce the VM side-effects `=>` execute many iterations
+* Results approaches: Average, Standard deviation or the best result.
+* Results units: Durations in milliseconds, seconds, whatever... or Throughput - number of operations in a time slot, e.g. ops/ms, ops/sec
+* NBench - implementing a performance measure tool.
+***
+* SLIDES: [isel-AVE-2021-week8-performance-evaluation](slides/isel-AVE-2021-week8-performance-evaluation.pdf)
