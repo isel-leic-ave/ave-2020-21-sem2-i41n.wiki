@@ -29,6 +29,8 @@
 * _26-05-2021_ - Lab 11 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _26-05-2021_ - Lab 12 on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 * _19-05-2021_ - [Lesson 28 - Benchmark performance evaluation](#aula-28)
+* _31-05-2021_ - Lab 12 Validation on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
+* _31-05-2021_ - Lab 13 Validation on 2nd Workout [FireMapper](https://github.com/isel-leic-ave/FireMapper/)
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
