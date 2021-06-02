@@ -378,4 +378,4 @@ public class Point{
 * Step 2: Enable the use of `IFormatter` through a constructor  with parameters:
   * e.g. `[ToLog(typeof(LogFormatterTruncate), "1")]`
 ***
-* SLIDES: [isel-AVE-2021-week9-exercise](slides/isel-AVE-2021-week9-exercise.pdf)
+* SLIDES: [isel-AVE-2021-week9-exercise](slides/isel-AVE-2021-week9-exercises.pdf)
