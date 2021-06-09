@@ -85,3 +85,16 @@ object res2 = dynType
     .Invoke(obj, new object[]{other});            // Invoke that MethodInfo
 Console.WriteLine("new MyDynamicType(7).MyMethod(new MyDynamicType(9)) --> " + res2);
 ```
+
+## <a name="tpc-09">TPC 09 - Implement `Distinct` operation</a> ##
+
+The `Distinct` returns a new Sequence (still _eager_) without repetitions (unique elements).
+
+For example, the execution of [aula34](https://github.com/isel-leic-ave/ave-2020-21-sem2-i41d/tree/main/aula34-sequences-lambdas)
+should print: 
+
+```
+David
+Diogo
+Douglas
+```
