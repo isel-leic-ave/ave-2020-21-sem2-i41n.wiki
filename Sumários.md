@@ -35,6 +35,9 @@
 * _07-06-2021_ - [Lesson 32 - Sequences](#aula-32)
 * _07-06-2021_ - [Lesson 33 - Sequences and Delegates](#aula-33)
 * _09-06-2021_ - [Lesson 34 - Delegates and lambda expressions](#aula-34)
+* _14-06-2021_ - [Lesson 35 - Sequences  _Eager versus Lazy_](#aula-35)
+* _14-06-2021_ - [Lesson 36 - Sequences _generators_ `yield`](#aula-36)
+
 
 **Reference**: [Essential .NET, Volume 1: The Common Language
 Runtime](https://www.oreilly.com/library/view/essential-net-volume/0201734117/)
@@ -424,3 +427,19 @@ public class Point{
 * E.g. `o => Student.Parse((string) o)` `--->` `'<Main>b__3_0'(object)`
 ***
 * SLIDES: [isel-AVE-2021-week10-sequences](slides/isel-AVE-2021-week10-sequences.pdf)
+
+
+## <a name="aula-35">Lesson 35 - Sequences  _Eager versus Lazy_</a>
+
+* Differences between _Eager_ versus _Lazy_ processing.
+* Details about `IEnumerable` and `IEnumerator`.
+* **Version 5**: _Lazy_ implementation of `Converter` and `Filter`.
+* _Horizontal_ versus _Vertical_ processing.
+
+## <a name="aula-36">Lesson 36 - Sequences _generators_ `yield`</a>
+
+* _Lazy_ iterators with `yield`
+* [_Generator_](https://en.wikipedia.org/wiki/Generator_(computer_programming))
+***
+* SLIDES: [isel-AVE-2021-week10-sequences](slides/isel-AVE-2021-week10-sequences.pdf)
+
