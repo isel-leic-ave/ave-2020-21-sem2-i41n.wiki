@@ -4,6 +4,7 @@
 * [Avaliação](Avaliação)
 * [Bibliografia e Ferramentas](Bibliografia)
 * [TPC](TPC)
+* [Gravações no Educast](https://educast.fccn.pt/vod/channels/11y9kv26o1)
 * Exames passados: 
   * [isel-ave-2016-17-sem2-teste1.pdf](isel-ave-2016-17-sem2-teste1.pdf)
   * [isel-ave-2016-17-sem2-teste2.pdf](isel-ave-2016-17-sem2-teste2.pdf)
